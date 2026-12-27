@@ -1,5 +1,9 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { READING_SPEED } from "./constants";
+
+const JAPANESE_CHAR =
+  /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー]/gu;
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -32,9 +36,19 @@ export function formatDateShort(date: string | Date): string {
 
 export function calculateReadingTime(content: string): number {
   try {
-    const wordsPerMinute = 200;
-    const words = content.trim().split(/\s+/).length;
-    return Math.ceil(words / wordsPerMinute);
+    // コードブロック・URL・HTML タグは読む文字数に含めない
+    const text = content
+      .replace(/^(```|~~~)[\s\S]*?^\1/gm, " ")
+      .replace(/https?:\/\/[^\s)>"]+/g, " ")
+      .replace(/<\/?[a-z][^>]*>/gi, " ");
+    const japaneseChars = text.match(JAPANESE_CHAR)?.length ?? 0;
+    const words =
+      text.replace(JAPANESE_CHAR, " ").match(/[\p{L}\p{N}][\p{L}\p{N}_'.-]*/gu)
+        ?.length ?? 0;
+    const minutes =
+      japaneseChars / READING_SPEED.japaneseCharsPerMinute +
+      words / READING_SPEED.wordsPerMinute;
+    return Math.max(1, Math.ceil(minutes));
   } catch (error) {
     console.error("Error calculating reading time:", error);
     return 1;

@@ -73,6 +73,12 @@ export const NAV_MESSAGES = {
   recentPosts: "最新の記事",
 } as const;
 
+// Reading speed for estimating reading time
+export const READING_SPEED = {
+  japaneseCharsPerMinute: 500,
+  wordsPerMinute: 200,
+} as const;
+
 // Magic numbers
 export const LIMITS = {
   postsPerPage: 10,
