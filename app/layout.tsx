@@ -41,18 +41,16 @@ export const metadata: Metadata = {
     siteName: siteConfig.siteName,
     images: [
       {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
+        ...siteConfig.ogImage,
         alt: siteConfig.title,
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
+    images: [siteConfig.ogImage.url],
     creator: "@wasabeef_jp",
   },
   robots: {

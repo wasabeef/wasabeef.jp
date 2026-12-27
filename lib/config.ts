@@ -6,7 +6,11 @@ export const siteConfig = {
   siteName: "wasabeef.jp",
   description: "Google Developers Expert for Android。ポートフォリオサイト。",
   url: "https://wasabeef.jp",
-  ogImage: "https://wasabeef.jp/og.jpg",
+  ogImage: {
+    url: "https://wasabeef.jp/avatar.jpg",
+    width: 400,
+    height: 400,
+  },
   author: {
     name: "Wasabeef / Daichi Furiya",
     title: "Software Engineer",

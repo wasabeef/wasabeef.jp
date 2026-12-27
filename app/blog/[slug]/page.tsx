@@ -63,15 +63,15 @@ export async function generateMetadata({
                 alt: post.title,
               },
             ]
-          : undefined,
+          : [{ ...siteConfig.ogImage, alt: siteConfig.title }],
         siteName: siteConfig.siteName,
         locale: "ja_JP",
       },
       twitter: {
-        card: "summary_large_image",
+        card: ogImage ? "summary_large_image" : "summary",
         title: post.title,
         description: post.description || post.excerpt,
-        images: ogImage ? [ogImage] : undefined,
+        images: [ogImage ?? siteConfig.ogImage.url],
         creator: "@wasabeef_jp",
       },
     };

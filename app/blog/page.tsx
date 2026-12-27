@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     title: `ブログ | ${siteConfig.title}`,
     description: "技術ブログとエンジニアリングに関する記事を掲載しています。",
     url: `${siteConfig.url}/blog`,
+    images: [{ ...siteConfig.ogImage, alt: siteConfig.title }],
   },
   alternates: {
     canonical: `${siteConfig.url}/blog`,
