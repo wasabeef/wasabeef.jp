@@ -8,7 +8,7 @@ import { ShareButtons } from "@/components/share-buttons";
 import { PageViews } from "@/components/page-views";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
-import { siteConfig } from "@/lib/config";
+import { RSS_ALTERNATE_TYPES, siteConfig } from "@/lib/config";
 import { Clock, Calendar, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -35,17 +35,22 @@ export async function generateMetadata({
     const ogImage = post.image
       ? post.image.startsWith("http")
         ? post.image
-        : `https://wasabeef.jp${post.image}`
+        : `${siteConfig.url}${post.image}`
       : undefined;
+    const postUrl = `${siteConfig.url}/blog/${post.slug}`;
 
     return {
       title: post.title,
       description: post.description || post.excerpt,
+      alternates: {
+        canonical: postUrl,
+        types: RSS_ALTERNATE_TYPES,
+      },
       openGraph: {
         title: post.title,
         description: post.description || post.excerpt,
         type: "article",
-        url: `https://wasabeef.jp/blog/${post.slug}`,
+        url: postUrl,
         publishedTime: post.date,
         authors: ["Daichi Furiya"],
         tags: post.tags,
