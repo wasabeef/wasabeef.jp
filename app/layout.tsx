@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { siteConfig } from "@/lib/config";
+import { RSS_ALTERNATE_TYPES, siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: {
@@ -68,11 +68,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: siteConfig.url,
-    types: {
-      "application/rss+xml": [
-        { url: "/rss.xml", title: `${siteConfig.title} RSS Feed` },
-      ],
-    },
+    types: RSS_ALTERNATE_TYPES,
   },
   // verification: {
   //   google: "your-google-verification-code",

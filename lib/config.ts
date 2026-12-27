@@ -26,4 +26,10 @@ export const siteConfig = {
   },
 } as const;
 
+export const RSS_ALTERNATE_TYPES = {
+  "application/rss+xml": [
+    { url: "/rss.xml", title: `${siteConfig.title} RSS Feed` },
+  ],
+};
+
 export type SiteConfig = typeof siteConfig;
