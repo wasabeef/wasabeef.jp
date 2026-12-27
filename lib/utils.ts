@@ -81,9 +81,10 @@ export function slugify(text: string): string {
 // Generate slug for heading IDs (simpler version)
 export function generateSlug(text: string): string {
   return text
+    .trim()
     .toLowerCase()
     .replace(/\s+/g, "-")
-    .replace(/[^\w-]/g, "");
+    .replace(/[^\p{L}\p{M}\p{N}_-]/gu, "");
 }
 
 export function generateOgImageUrl(title: string): string {

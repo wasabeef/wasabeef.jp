@@ -13,6 +13,43 @@ import { MermaidDiagram } from "@/components/mermaid-diagram";
 
 // Custom Prism theme styles in globals.css
 
+const HEADING_TAGS = new Set(["h1", "h2", "h3"]);
+
+interface HastNode {
+  type: string;
+  tagName?: string;
+  value?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+}
+
+function getNodeText(node: HastNode): string {
+  if (node.type === "text") return node.value ?? "";
+  return (node.children ?? []).map(getNodeText).join("");
+}
+
+// 見出しに ID を付与し、同じ見出しが複数ある場合は連番で区別する
+function rehypeHeadingIds() {
+  return (tree: HastNode) => {
+    const usedIds = new Set<string>();
+
+    const visit = (node: HastNode) => {
+      if (node.tagName && HEADING_TAGS.has(node.tagName)) {
+        const baseId = generateSlug(getNodeText(node)) || "section";
+        let id = baseId;
+        for (let suffix = 1; usedIds.has(id); suffix++) {
+          id = `${baseId}-${suffix}`;
+        }
+        usedIds.add(id);
+        node.properties = { ...node.properties, id };
+      }
+      node.children?.forEach(visit);
+    };
+
+    visit(tree);
+  };
+}
+
 interface MarkdownRendererProps {
   content: string;
 }
@@ -136,8 +173,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         </div>
       );
     },
-    h1({ children }) {
-      const id = generateSlug(String(children));
+    h1({ children, id }) {
       return (
         <h1
           className="text-3xl font-bold mt-8 mb-4 text-gray-900 scroll-mt-20"
@@ -147,8 +183,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         </h1>
       );
     },
-    h2({ children }) {
-      const id = generateSlug(String(children));
+    h2({ children, id }) {
       return (
         <h2
           className="text-2xl font-semibold mt-6 mb-3 text-gray-900 scroll-mt-20"
@@ -158,8 +193,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         </h2>
       );
     },
-    h3({ children }) {
-      const id = generateSlug(String(children));
+    h3({ children, id }) {
       return (
         <h3
           className="text-xl font-semibold mt-5 mb-2 text-gray-900 scroll-mt-20"
@@ -309,7 +343,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
       <ReactMarkdown
         components={components}
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw]}
+        rehypePlugins={[rehypeRaw, rehypeHeadingIds]}
       >
         {content}
       </ReactMarkdown>
